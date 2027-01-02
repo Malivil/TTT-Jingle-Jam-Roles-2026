@@ -1,6 +1,6 @@
 local UPGRADE = {}
 UPGRADE.id = "healing_pouch"
-UPGRADE.class = "weapon_roo_grabber"
+UPGRADE.class = "weapon_roo_pouch"
 UPGRADE.name = "Healing Pouch"
 UPGRADE.desc = "Automatically heals a player when they are placed in your pouch"
 

@@ -59,8 +59,8 @@ ROLE.convars = {
 
 ROLE.translations = {
     ["english"] = {
-        ["roo_grabber_help_pri"] = "{primaryfire} to grab a player.",
-        ["roo_grabber_help_sec"] = "{secondaryfire} to let them go.",
+        ["roo_pouch_help_pri"] = "{primaryfire} to grab a player.",
+        ["roo_pouch_help_sec"] = "{secondaryfire} to let them go.",
         ["kangaroo_hud_holding"] = "Holding: {name}",
         ["kangaroo_hud_held"] = "Held by: {name}"
     }

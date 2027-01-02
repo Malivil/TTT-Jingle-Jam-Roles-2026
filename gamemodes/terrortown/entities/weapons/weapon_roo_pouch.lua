@@ -7,7 +7,7 @@ local util = util
 local TableInsert = table.insert
 
 if CLIENT then
-    SWEP.PrintName          = "Grabber"
+    SWEP.PrintName          = "Pouch"
     SWEP.Slot               = 8
 
     SWEP.ViewModelFOV        = 10
@@ -46,7 +46,7 @@ SWEP.DeviceCooldownConVar = CreateConVar("ttt_kangaroo_eat_cooldown", "10", FCVA
 
 function SWEP:Initialize()
     if CLIENT then
-        self:AddHUDHelp("roo_grabber_help_pri", "roo_grabber_help_sec", true)
+        self:AddHUDHelp("roo_pouch_help_pri", "roo_pouch_help_sec", true)
     end
     return self.BaseClass.Initialize(self)
 end
