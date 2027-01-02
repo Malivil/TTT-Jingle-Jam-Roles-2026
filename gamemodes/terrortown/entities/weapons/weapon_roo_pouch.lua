@@ -10,34 +10,29 @@ if CLIENT then
     SWEP.PrintName          = "Pouch"
     SWEP.Slot               = 8
 
-    SWEP.ViewModelFOV        = 10
+    SWEP.ViewModelFOV       = 54
 end
 
-SWEP.ViewModel              = "models/weapons/v_crowbar.mdl"
-SWEP.WorldModel             = "models/weapons/w_crowbar.mdl"
+SWEP.ViewModel              = Model("models/weapons/c_arms.mdl")
+SWEP.WorldModel             = ""
 
 SWEP.Base                   = "weapon_tttbase"
 SWEP.Category               = WEAPON_CATEGORY_ROLE
 
+SWEP.HoldType               = "fist"
+SWEP.UseHands               = true
+
 SWEP.Spawnable              = false
 SWEP.AutoSpawnable          = false
-SWEP.HoldType               = "normal"
 SWEP.Kind                   = WEAPON_ROLE
 
-SWEP.DeploySpeed            = 4
 SWEP.AllowDrop              = false
 SWEP.NoSights               = true
-SWEP.LimitedStock           = true
-SWEP.AmmoEnt                = nil
 
-SWEP.Primary.Delay          = 0.2
-SWEP.Primary.Automatic      = false
-SWEP.Primary.Cone           = 0
-SWEP.Primary.Ammo           = nil
-SWEP.Primary.ClipSize       = -1
-SWEP.Primary.ClipMax        = -1
-SWEP.Primary.DefaultClip    = -1
-SWEP.Primary.Sound          = ""
+SWEP.Primary.Damage         = 0
+SWEP.Primary.Delay          = 0.7
+SWEP.Primary.Automatic      = true
+SWEP.Primary.Ammo           = "none"
 
 SWEP.InLoadoutFor           = {ROLE_KANGAROO}
 SWEP.InLoadoutForDefault    = {ROLE_KANGAROO}
@@ -63,15 +58,12 @@ function SWEP:OnDrop()
 end
 
 function SWEP:Deploy()
-    if SERVER and IsValid(self:GetOwner()) then
-        self:GetOwner():DrawViewModel(false)
-    end
+    local vm = self:GetOwner():GetViewModel()
+    vm:SendViewModelMatchingSequence(vm:LookupSequence("fists_draw"))
 
     if CLIENT then
         self.DeployTime = CurTime()
     end
-
-    self:DrawShadow(false)
 
     return true
 end
@@ -86,6 +78,15 @@ function SWEP:PrimaryAttack()
     if not IsValid(owner) then return end
     if not owner:IsActiveKangaroo() or owner:IsRoleAbilityDisabled() then return end
     if owner.TTTKangarooHeld then return end
+
+    -- Play the punch animation
+    local vm = owner:GetViewModel()
+    vm:SendViewModelMatchingSequence(vm:LookupSequence("fists_right"))
+    owner:SetAnimation(PLAYER_ATTACK1)
+
+    if owner.LagCompensation then -- for some reason not always true
+        owner:LagCompensation(true)
+    end
 
     local spos = owner:GetShootPos()
     local sdest = spos + (owner:GetAimVector() * 70)
@@ -138,6 +139,10 @@ function SWEP:PrimaryAttack()
             self:SetDeviceCooldownEnd(CurTime() + cooldown)
         end
     end
+
+    if owner.LagCompensation then
+        owner:LagCompensation(false)
+    end
 end
 
 function SWEP:SecondaryAttack()
@@ -154,14 +159,6 @@ function SWEP:SecondaryAttack()
 
         owner:ReleaseKangarooPlayer(owner:Nick() .. " has dropped you.")
     end
-end
-
-function SWEP:DrawWorldModel(flags)
-    return false
-end
-
-function SWEP:DrawWorldModelTranslucent(flags)
-    return false
 end
 
 if CLIENT then
